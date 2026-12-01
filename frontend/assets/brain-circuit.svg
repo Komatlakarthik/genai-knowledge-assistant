@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none">
+  <defs>
+    <linearGradient id="purpleHalf" x1="20" y1="20" x2="115" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D946EF"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="cyanHalf" x1="125" y1="20" x2="220" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#1677FF"/>
+    </linearGradient>
+    <linearGradient id="orbitGrad" x1="15" y1="155" x2="225" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.25"/>
+      <stop offset="30%" stop-color="#C084FC" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#00E5FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1677FF" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="bgAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#07142E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ambient aura -->
+  <ellipse cx="120" cy="105" rx="98" ry="86" fill="url(#bgAura)"/>
+
+  <!-- Back arc of orbital ring -->
+  <path d="M 32 132 C 18 106, 62 62, 134 45 C 186 33, 224 44, 212 68"
+        stroke="url(#orbitGrad)" stroke-width="2.2" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+  <!-- Left Hemisphere (Purple/Magenta Circuit Brain) -->
+  <g filter="url(#neonGlow)" stroke="url(#purpleHalf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 34 C96 24, 72 30, 62 46 C44 46, 34 62, 39 78 C24 88, 24 114, 40 124 C36 144, 52 162, 72 160 C80 174, 102 178, 114 166 L114 34 Z" fill="rgba(116, 61, 255, 0.14)"/>
+    <!-- Circuit traces -->
+    <path d="M114 58 L94 58 L84 48"/>
+    <path d="M114 82 L82 82 L70 70 L56 70"/>
+    <path d="M114 106 L74 106 L60 120 L48 120"/>
+    <path d="M114 132 L88 132 L78 144"/>
+    <path d="M90 58 L90 74"/>
+    <path d="M68 92 L50 92"/>
+    <path d="M98 118 L98 148"/>
+  </g>
+  <!-- Left Circuit Nodes -->
+  <g fill="#E879F9" filter="url(#neonGlow)">
+    <circle cx="84" cy="48" r="4"/>
+    <circle cx="56" cy="70" r="4"/>
+    <circle cx="90" cy="74" r="3.5"/>
+    <circle cx="50" cy="92" r="4"/>
+    <circle cx="48" cy="120" r="4"/>
+    <circle cx="78" cy="144" r="4"/>
+    <circle cx="98" cy="148" r="3.5"/>
+  </g>
+
+  <!-- Right Hemisphere (Cyan/Blue Circuit Brain) -->
+  <g filter="url(#neonGlow)" stroke="url(#cyanHalf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 34 C144 24, 168 30, 178 46 C196 46, 206 62, 201 78 C216 88, 216 114, 200 124 C204 144, 188 162, 168 160 C160 174, 138 178, 126 166 L126 34 Z" fill="rgba(0, 207, 255, 0.13)"/>
+    <!-- Circuit traces -->
+    <path d="M126 58 L146 58 L156 48"/>
+    <path d="M126 82 L158 82 L170 70 L184 70"/>
+    <path d="M126 106 L166 106 L180 120 L192 120"/>
+    <path d="M126 132 L152 132 L162 144"/>
+    <path d="M150 58 L150 74"/>
+    <path d="M172 92 L190 92"/>
+    <path d="M142 118 L142 148"/>
+  </g>
+  <!-- Right Circuit Nodes -->
+  <g fill="#38BDF8" filter="url(#neonGlow)">
+    <circle cx="156" cy="48" r="4"/>
+    <circle cx="184" cy="70" r="4"/>
+    <circle cx="150" cy="74" r="3.5"/>
+    <circle cx="190" cy="92" r="4"/>
+    <circle cx="192" cy="120" r="4"/>
+    <circle cx="162" cy="144" r="4"/>
+    <circle cx="142" cy="148" r="3.5"/>
+  </g>
+
+  <!-- Central Energy Spine -->
+  <line x1="120" y1="30" x2="120" y2="174" stroke="#7DD3FC" stroke-width="1.8" stroke-dasharray="3 4" opacity="0.65"/>
+
+  <!-- Foreground Neon Orbital Ring -->
+  <path d="M 22 126 C 14 156, 76 168, 148 144 C 204 126, 232 90, 214 66"
+        stroke="url(#orbitGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#neonGlow)" fill="none"/>
+  <circle cx="52" cy="147" r="3" fill="#E879F9" filter="url(#neonGlow)"/>
+  <circle cx="194" cy="113" r="3" fill="#00E5FF" filter="url(#neonGlow)"/>
+</svg>

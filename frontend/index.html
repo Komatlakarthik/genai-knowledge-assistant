@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAI Assistant — Generative AI Knowledge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="theme-default">
+  <!-- Mobile / Tablet Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Fixed Left Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-top">
+      <button id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="gcp-brand" role="button" tabindex="0" data-nav="home" title="Go to Home">
+        <!-- Multicolor Google Cloud Inspired Emblem -->
+        <svg class="gcp-logo-svg" width="52" height="42" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+          <path d="M40.8 18.2C38.6 11.7 32.4 7 25.1 7C16.2 7 9 14.2 9 23.1C9 23.8 9.1 24.5 9.2 25.2C4.5 26.8 1.2 31.2 1.2 36.4C1.2 42.9 6.5 48.2 13 48.2H26.5V40.4H13C10.8 40.4 9 38.6 9 36.4C9 34.4 10.5 32.7 12.5 32.4L16.7 31.8L16.8 27.6C16.8 27.2 16.8 23.6 16.8 23.1C16.8 18.5 20.5 14.8 25.1 14.8C29.4 14.8 33 18.1 33.4 22.3L33.9 26.5L38.1 26.6C38.2 26.6 38.3 26.6 38.4 26.6H40.8V18.2Z" fill="#EA4335"/>
+          <path d="M51.2 21.8C49.6 18.7 46.5 16.5 42.9 16.1C41.8 15.9 40.8 16.2 40.8 16.2V26.6H44.6C48.7 26.6 52 29.9 52 34C52 37.9 48.9 40.4 45 40.4H33.5V48.2H45C53.3 48.2 59.8 41.7 59.8 33.4C59.8 28.4 56.3 23.5 51.2 21.8Z" fill="#4285F4"/>
+          <path d="M13 48.2H29.5V40.4H13C10.8 40.4 9 38.6 9 36.4L2.8 42.2C4.9 45.8 8.7 48.2 13 48.2Z" fill="#34A853"/>
+          <path d="M9.2 25.2C4.5 26.8 1.2 31.2 1.2 36.4C1.2 38.5 1.8 40.5 2.8 42.2L9.4 36.1C9.1 35.1 9 34.1 9 33C9 31.1 9.5 29.3 10.4 27.8L9.2 25.2Z" fill="#FBBC05"/>
+        </svg>
+        <span class="gcp-brand-text">Google Cloud</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Application Pages">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </span>
+          <span class="nav-label">Home</span>
+        </button>
+
+        <button class="nav-item" data-page="workspace">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+          </span>
+          <span class="nav-label">Document Upload</span>
+        </button>
+
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          </span>
+          <span class="nav-label">Chat History</span>
+        </button>
+
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
+
+        <button class="nav-item" data-page="about">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </span>
+          <span class="nav-label">About</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-glow-line"></div>
+      <div class="powered-by-label">Powered by</div>
+      <div class="powered-by-brand">
+        <svg class="gemini-sparkle" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#sparkGradFooter)"/>
+          <defs>
+            <linearGradient id="sparkGradFooter" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#60A5FA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Gemini &amp; Google Cloud</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <main class="main-shell">
+    <!-- Mobile Top Bar -->
+    <div class="mobile-topbar">
+      <button id="sidebar-open-btn" class="hamburger-btn" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="mobile-title">GenAI Assistant</span>
+      <div class="status-pill js-status-pill" title="Backend Status">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking...</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 1: HOME DASHBOARD (Reference Image 2)
+         ========================================================= -->
+    <section id="page-home" class="page-view active" aria-label="Home Dashboard">
+      <div class="home-topbar">
+        <div class="status-pill js-status-pill" id="home-status-pill" title="Backend Health Status">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking...</span>
+        </div>
+      </div>
+
+      <div class="home-container">
+        <!-- Hero Section -->
+        <header class="home-hero">
+          <div class="hero-brain-wrap">
+            <img src="/static/assets/brain-circuit.svg" alt="AI Brain Illustration" class="hero-brain-img" />
+          </div>
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-title-line1">Generative AI</span>
+              <span class="hero-title-line2">Knowledge Assistant</span>
+            </h1>
+            <p class="hero-subtitle">Ask anything from your documents, get accurate and context-aware answers!</p>
+          </div>
+        </header>
+
+        <!-- 4 Horizontal Feature Cards -->
+        <div class="feature-grid">
+          <button class="feature-card" id="fc-upload" data-action="go-upload">
+            <div class="feature-icon-box feature-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+            </div>
+            <div class="feature-text">
+              <h3>Upload Documents</h3>
+              <p>Add PDFs, docs or images for intelligent search</p>
+            </div>
+          </button>
+
+          <button class="feature-card" id="fc-ask" data-action="go-chat">
+            <div class="feature-icon-box feature-purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.08 1 3.97 2.62 5.39-.24 1.28-.9 2.52-1.85 3.43-.26.25-.08.68.28.68 1.54 0 3.24-.57 4.44-1.36C8.87 19.7 10.4 20 12 20c5.52 0 10-3.58 10-8s-4.48-9-10-9zm-4 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 8 12zm4 0a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 12zm4 0a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 16 12z"/></svg>
+            </div>
+            <div class="feature-text">
+              <h3>Ask Questions</h3>
+              <p>Get precise answers with sources</p>
+            </div>
+          </button>
+
+          <button class="feature-card" id="fc-insights" data-action="go-insights">
+            <div class="feature-icon-box feature-green-raw">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#00D99A"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>
+            </div>
+            <div class="feature-text">
+              <h3>Explore Insights</h3>
+              <p>Summarize, analyze and learn faster</p>
+            </div>
+          </button>
+
+          <button class="feature-card" id="fc-cloud" data-action="go-about">
+            <div class="feature-icon-box feature-orange-raw">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#FF9F2E"><path d="M12 2L4 5.5V11.2C4 16.4 7.4 21.1 12 22.5C16.6 21.1 20 16.4 20 11.2V5.5L12 2Z"/><path d="M10.5 15.2L7.5 12.2L8.9 10.8L10.5 12.4L15.1 7.8L16.5 9.2L10.5 15.2Z" fill="#0A1938"/></svg>
+            </div>
+            <div class="feature-text">
+              <h3>Built with Google Cloud</h3>
+              <p>Powered by Gemini and Google Cloud</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Home Greeting & Prompt Card -->
+        <div class="home-prompt-card">
+          <div class="home-greeting-row">
+            <span class="wave-emoji" aria-hidden="true">👋</span>
+            <h2>Hi Karthik! How can I help you today?</h2>
+          </div>
+
+          <div class="suggested-pills">
+            <button class="pill-prompt" data-prompt="Summarize this document">Summarize this document</button>
+            <button class="pill-prompt" data-prompt="Explain Generative AI">Explain Generative AI</button>
+            <button class="pill-prompt" data-prompt="Find key points">Find key points</button>
+            <button class="pill-prompt" data-prompt="Generate a report">Generate a report</button>
+          </div>
+
+          <div id="home-attachment-badge" class="home-attachment-chip hidden"></div>
+
+          <div class="home-input-row">
+            <div class="home-input-box">
+              <div id="home-attach-btn" class="attach-icon-btn" title="Attach PDF or Image">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <input id="home-file-input" type="file" accept=".pdf,.jpg,.jpeg,.png" class="dropzone-native-input" aria-label="Attach PDF or Image" title="Attach PDF or Image" />
+              </div>
+              <textarea id="home-chat-input" rows="1" placeholder="Type your question here..." aria-label="Type your question here"></textarea>
+            </div>
+            <button id="home-send-btn" class="send-gradient-btn" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              <span>Send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: DOCUMENT UPLOAD & ANALYSIS WORKSPACE (Reference Image 1)
+         ========================================================= -->
+    <section id="page-workspace" class="page-view" aria-label="Document Upload and Analysis Workspace">
+      <!-- Workspace Top Header -->
+      <header class="workspace-header">
+        <div class="workspace-header-left">
+          <img src="/static/assets/brain-circuit.svg" alt="AI Logo" class="header-brain-mini" />
+          <div class="header-title-stack">
+            <h1>Generative AI Knowledge Assistant</h1>
+            <p>Upload, Ask, and Explore with the Power of Gemini</p>
+          </div>
+        </div>
+        <div class="workspace-header-right">
+          <div class="status-pill js-status-pill" id="workspace-status-pill" title="Backend Health Status">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking...</span>
+          </div>
+          <button class="user-avatar-btn" id="header-avatar-btn" title="Karthik (Settings)" data-nav="settings">K</button>
+        </div>
+      </header>
+
+      <!-- Workspace 2-Column Layout -->
+      <div class="workspace-grid">
+        <!-- LEFT PANEL: 1. Document Upload & Analysis -->
+        <article class="panel-card panel-upload" aria-label="Document Upload and Analysis">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-badge-icon badge-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <h2>1. Document Upload &amp; Analysis</h2>
+            </div>
+            <div class="panel-header-actions">
+              <select id="rag-scope-select" class="compact-select" title="Document scope for RAG Chatbot" aria-label="Document scope">
+                <option value="selected">Active Document</option>
+                <option value="all">All Documents</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Upload Box -->
+          <div id="dropzone" class="upload-dropzone">
+            <input id="workspace-file-input" type="file" accept=".pdf,.jpg,.jpeg,.png" class="dropzone-native-input" aria-label="Choose File or drop PDF or Image" title="Choose File" />
+            <div class="dropzone-cloud-icon">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+            </div>
+            <p class="dropzone-title">Drag &amp; drop your PDF or Image here</p>
+            <span class="dropzone-or">or</span>
+            <span id="choose-file-btn" class="choose-file-btn" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+              <span>Choose File</span>
+            </span>
+          </div>
+
+          <!-- Upload Progress -->
+          <div id="upload-progress-wrap" class="upload-progress-wrap hidden">
+            <div class="upload-progress-label">
+              <span id="upload-progress-text">Uploading &amp; processing document...</span>
+              <span id="upload-progress-pct">0%</span>
+            </div>
+            <div class="upload-progress-track">
+              <div id="upload-progress-bar" class="upload-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Uploaded Document List -->
+          <div id="document-list" class="document-list" aria-label="Uploaded PDF Documents">
+            <div class="empty-doc-hint" id="empty-doc-hint">
+              No PDF uploaded yet. Upload a PDF to extract text, build search chunks, and generate a summary.
+            </div>
+          </div>
+
+          <!-- Analysis Completed / Summary Card -->
+          <div id="analysis-card" class="analysis-card analysis-empty">
+            <div class="analysis-card-top">
+              <div class="analysis-status-row">
+                <span id="analysis-status-icon" class="analysis-check-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span id="analysis-status-title" class="analysis-status-title">Ready for Analysis</span>
+              </div>
+              <div id="analysis-meta-badge" class="analysis-meta-badge hidden"></div>
+            </div>
+
+            <div class="analysis-body">
+              <div class="analysis-summary-heading" id="analysis-summary-heading">Summary:</div>
+              <p id="analysis-summary-text" class="analysis-summary-text">
+                Upload a PDF document above to extract pages, index chunks for RAG, and view a Gemini-generated summary here.
+              </p>
+            </div>
+
+            <div class="analysis-card-footer">
+              <div class="summary-mode-chips" id="summary-mode-chips">
+                <button class="mini-chip active" data-mode="short" title="Short Summary">Short</button>
+                <button class="mini-chip" data-mode="detailed" title="Detailed Summary">Detailed</button>
+                <button class="mini-chip" data-mode="key_points" title="Key Points">Key Points</button>
+              </div>
+              <button id="view-full-report-btn" class="view-report-btn" type="button" disabled>
+                <span>View Full Report</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT COLUMN: 2. RAG Chatbot + 3. Image Analysis -->
+        <div class="workspace-right-stack">
+          <!-- RIGHT TOP: 2. RAG Chatbot -->
+          <article class="panel-card panel-chatbot" aria-label="RAG Chatbot">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-badge-icon badge-blue-circle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.08 1 3.97 2.62 5.39-.24 1.28-.9 2.52-1.85 3.43-.26.25-.08.68.28.68 1.54 0 3.24-.57 4.44-1.36C8.87 19.7 10.4 20 12 20c5.52 0 10-3.58 10-8s-4.48-9-10-9zm-4 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 8 12zm4 0a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 12zm4 0a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 16 12z"/></svg>
+                </span>
+                <h2>2. RAG Chatbot</h2>
+                <span id="active-chat-doc-pill" class="active-context-pill hidden"></span>
+              </div>
+              <button id="new-chat-btn" class="ghost-mini-btn" type="button" title="Start New Conversation">+ New Chat</button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+              <div class="chat-welcome-state" id="chat-welcome-state">
+                <div class="ai-avatar-circle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#00E5FF"/></svg>
+                </div>
+                <div class="assistant-bubble">
+                  <p>Upload a PDF document and ask any question. I retrieve the most relevant document chunks via TF-IDF + cosine similarity and generate answers grounded strictly in your uploaded files with page citations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-input-bar">
+              <textarea id="workspace-chat-input" rows="1" placeholder="Ask a question grounded in your documents... (Enter to send, Shift+Enter for new line)" aria-label="Ask a question"></textarea>
+              <button id="workspace-send-btn" class="send-compact-btn" type="button" title="Send message">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                <span>Send</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- RIGHT BOTTOM: 3. Image Analysis -->
+          <article class="panel-card panel-image" aria-label="Image Analysis">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-badge-icon badge-blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                </span>
+                <h2>3. Image Analysis</h2>
+              </div>
+
+              <div class="image-header-controls">
+                <div class="image-quick-prompts">
+                  <button class="img-chip active" data-img-prompt="Describe this image and its key elements.">Describe</button>
+                  <button class="img-chip" data-img-prompt="Explain this diagram step by step.">Diagram</button>
+                  <button class="img-chip" data-img-prompt="Extract all visible text accurately.">Extract Text</button>
+                  <button class="img-chip" data-img-prompt="Identify key objects in this image.">Objects</button>
+                  <button class="img-chip" data-img-prompt="Explain the chart, axes, and key trends.">Chart</button>
+                </div>
+                <label id="upload-image-btn" for="image-file-input" class="ghost-mini-btn">Upload Image</label>
+              </div>
+            </div>
+
+            <div class="image-analysis-body">
+              <!-- Image Preview Box -->
+              <div id="image-preview-box" class="image-preview-box" title="Click or drop JPG/PNG image">
+                <input id="image-file-input" type="file" accept=".jpg,.jpeg,.png" class="dropzone-native-input" aria-label="Upload Image JPG or PNG" title="Upload Image" />
+                <div id="image-empty-placeholder" class="image-empty-placeholder">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span>Click or drop JPG/PNG</span>
+                </div>
+                <img id="image-preview-img" class="image-preview-img hidden" alt="Uploaded image preview" />
+              </div>
+
+              <!-- Image Multimodal Prompt + Result -->
+              <div class="image-result-column">
+                <div class="image-prompt-row">
+                  <div class="user-bubble compact-user-bubble" id="image-user-prompt-bubble">
+                    <span class="user-bubble-icon">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </span>
+                    <span id="image-active-prompt-text">Describe this image and its key elements.</span>
+                  </div>
+                </div>
+
+                <div class="image-assistant-row">
+                  <div class="ai-avatar-circle">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#00E5FF"/></svg>
+                  </div>
+                  <div id="image-analysis-output" class="image-analysis-output">
+                    <p class="muted-hint">Upload a JPG, JPEG, or PNG image and click Analyze to inspect it with Gemini multimodal vision.</p>
+                  </div>
+                </div>
+
+                <div class="image-input-bar">
+                  <input id="image-prompt-input" type="text" value="Describe this image and its key elements." placeholder="Ask about this image..." aria-label="Image analysis prompt" />
+                  <button id="analyze-image-btn" class="send-compact-btn" type="button">Analyze</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: CHAT HISTORY
+         ========================================================= -->
+    <section id="page-history" class="page-view" aria-label="Chat History">
+      <header class="workspace-header">
+        <div class="workspace-header-left">
+          <img src="/static/assets/brain-circuit.svg" alt="AI Logo" class="header-brain-mini" />
+          <div class="header-title-stack">
+            <h1>Chat History</h1>
+            <p>Browse, resume, or manage persistent conversations stored in SQLite</p>
+          </div>
+        </div>
+        <div class="workspace-header-right">
+          <div class="status-pill js-status-pill"><span class="status-dot"></span><span class="status-text">Checking...</span></div>
+          <button class="user-avatar-btn" data-nav="settings">K</button>
+        </div>
+      </header>
+
+      <div class="subpage-container">
+        <div class="subpage-toolbar">
+          <input id="history-search-input" type="search" class="subpage-search" placeholder="Search conversation titles..." aria-label="Search conversations" />
+          <button id="history-new-chat-btn" class="choose-file-btn" type="button">+ Start New Conversation</button>
+        </div>
+        <div id="history-list" class="history-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: SETTINGS
+         ========================================================= -->
+    <section id="page-settings" class="page-view" aria-label="Settings">
+      <header class="workspace-header">
+        <div class="workspace-header-left">
+          <img src="/static/assets/brain-circuit.svg" alt="AI Logo" class="header-brain-mini" />
+          <div class="header-title-stack">
+            <h1>Settings</h1>
+            <p>Application configuration, Gemini connection status, and local data controls</p>
+          </div>
+        </div>
+        <div class="workspace-header-right">
+          <div class="status-pill js-status-pill"><span class="status-dot"></span><span class="status-text">Checking...</span></div>
+          <button class="user-avatar-btn" data-nav="about">K</button>
+        </div>
+      </header>
+
+      <div class="subpage-container settings-grid">
+        <div class="panel-card settings-card">
+          <h3>Application &amp; Model Configuration</h3>
+          <div class="settings-kv-list" id="settings-app-info">
+            <div class="kv-row"><span>Application</span><strong id="set-app-name">Generative AI Knowledge Assistant</strong></div>
+            <div class="kv-row"><span>Environment</span><strong id="set-app-env">development</strong></div>
+            <div class="kv-row"><span>Selected Gemini Model</span><strong id="set-gemini-model">—</strong></div>
+            <div class="kv-row"><span>Storage Backend</span><strong id="set-storage-backend">local</strong></div>
+            <div class="kv-row"><span>Max Upload Size</span><strong id="set-max-upload">15 MB</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-card settings-card">
+          <h3>Gemini API Connection Status</h3>
+          <div class="settings-kv-list">
+            <div class="kv-row"><span>API Key Configured</span><strong id="set-api-status">Checking...</strong></div>
+            <div class="kv-row"><span>Masked Key</span><strong id="set-masked-key">Not set</strong></div>
+            <div class="kv-row"><span>Backend Health</span><strong id="set-backend-health">Checking...</strong></div>
+          </div>
+          <p class="settings-note">API credentials are read strictly from server environment variables (<code>.env</code>) and are never exposed to the browser.</p>
+          <button id="refresh-settings-btn" class="view-report-btn" type="button">Refresh Connection Status</button>
+        </div>
+
+        <div class="panel-card settings-card">
+          <h3>Appearance &amp; Theme Preference</h3>
+          <p class="settings-note">Choose your preferred dark navy contrast profile (saved locally in your browser).</p>
+          <div class="theme-options">
+            <button class="pill-prompt theme-choice active" data-theme="default">Google Cloud Navy (Default)</button>
+            <button class="pill-prompt theme-choice" data-theme="midnight">Deep Midnight Contrast</button>
+          </div>
+        </div>
+
+        <div class="panel-card settings-card">
+          <h3>Local Storage &amp; Data Management</h3>
+          <div class="settings-kv-list">
+            <div class="kv-row"><span>Stored PDF Documents</span><strong id="set-doc-count">0</strong></div>
+            <div class="kv-row"><span>Saved Conversations</span><strong id="set-conv-count">0</strong></div>
+          </div>
+          <div class="danger-actions">
+            <button id="clear-history-btn" class="danger-btn" type="button">Clear Chat History</button>
+            <button id="clear-documents-btn" class="danger-btn" type="button">Clear Uploaded Documents</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: ABOUT
+         ========================================================= -->
+    <section id="page-about" class="page-view" aria-label="About">
+      <header class="workspace-header">
+        <div class="workspace-header-left">
+          <img src="/static/assets/brain-circuit.svg" alt="AI Logo" class="header-brain-mini" />
+          <div class="header-title-stack">
+            <h1>About</h1>
+            <p>Architecture, technology stack, and Gemini Developer API integration</p>
+          </div>
+        </div>
+        <div class="workspace-header-right">
+          <div class="status-pill js-status-pill"><span class="status-dot"></span><span class="status-text">Checking...</span></div>
+          <button class="user-avatar-btn" data-nav="settings">K</button>
+        </div>
+      </header>
+
+      <div class="subpage-container about-grid">
+        <div class="panel-card settings-card about-span-2">
+          <h3>Generative AI Knowledge Assistant</h3>
+          <p class="about-paragraph">
+            Generative AI Knowledge Assistant is a full-stack document intelligence and multimodal assistant built with FastAPI, SQLite, PyMuPDF, Scikit-learn TF-IDF retrieval, and the Google Gen AI Python SDK (<code>google-genai</code>). It lets users upload PDFs, extract paginated text chunks, ask document-grounded questions with page citations, generate multi-mode summaries, and analyze uploaded images.
+          </p>
+        </div>
+
+        <div class="panel-card settings-card">
+          <h3>Core Capabilities</h3>
+          <ul class="about-list">
+            <li>PDF upload validation, local storage, and page-aware extraction via PyMuPDF</li>
+            <li>Overlapping text chunking and TF-IDF + cosine similarity retrieval</li>
+            <li>Document-grounded RAG answers with source filename and page citations</li>
+            <li>Chunk-based map-reduce summarization and full structured reports</li>
+            <li>Multimodal image analysis (JPG, JPEG, PNG) powered by Gemini</li>
+            <li>Persistent SQLite conversation and message history</li>
+          </ul>
+        </div>
+
+        <div class="panel-card settings-card">
+          <h3>Technologies Used</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">Python 3.11+</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">Uvicorn</span>
+            <span class="tech-tag">google-genai SDK</span>
+            <span class="tech-tag">PyMuPDF</span>
+            <span class="tech-tag">Scikit-learn TF-IDF</span>
+            <span class="tech-tag">SQLite + SQLAlchemy</span>
+            <span class="tech-tag">Pillow</span>
+            <span class="tech-tag">HTML5 / CSS3 / Vanilla JS</span>
+            <span class="tech-tag">Docker &amp; Cloud Run Ready</span>
+          </div>
+        </div>
+
+        <div class="panel-card settings-card about-span-2">
+          <h3>Gemini API &amp; Optional Cloud Run Deployment</h3>
+          <p class="about-paragraph">
+            By default, this application runs locally with zero paid cloud infrastructure using the Gemini Developer API (AI Studio API key) and local SQLite + filesystem storage. Modular adapters for Docker, Google Cloud Run, Google Cloud Storage, Cloud SQL, and Secret Manager are included for optional cloud deployment. Google Cloud visual branding is used strictly as a design element for this student project and does not imply official Google endorsement.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Report Modal -->
+  <div id="report-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="report-modal-title">Full Document Analysis Report</h2>
+          <p id="report-modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <div class="modal-header-actions">
+          <button id="regenerate-report-btn" class="ghost-mini-btn" type="button">Regenerate Report</button>
+          <button id="download-report-btn" class="choose-file-btn" type="button">Download Report</button>
+          <button id="close-report-modal" class="modal-close-btn" type="button" aria-label="Close report">✕</button>
+        </div>
+      </div>
+
+      <div class="report-tabs">
+        <button class="report-tab active" data-report-tab="full_report">Full Report</button>
+        <button class="report-tab" data-report-tab="short">Short Summary</button>
+        <button class="report-tab" data-report-tab="detailed">Detailed Summary</button>
+        <button class="report-tab" data-report-tab="key_points">Key Points</button>
+        <button class="report-tab" data-report-tab="definitions">Definitions</button>
+        <button class="report-tab" data-report-tab="conclusions">Conclusions</button>
+      </div>
+
+      <div id="report-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
